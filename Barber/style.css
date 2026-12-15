@@ -1,0 +1,89 @@
+:root{--bg:#F3F4F1;--surface:#fff;--ink:#172033;--muted:#566074;--line:#D3D7D0;--accent:#8A2B31;--on-accent:#fff;--band:#14233D;--on-band:#F1F3F7;--pick:#172A46;--on-pick:#fff;--brass:#C79A4B;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1522;--surface:#161F30;--ink:#E8EBF1;--muted:#9AA5B8;--line:#29344A;--accent:#E0737A;--on-accent:#1A0A0C;--band:#0A1120;--pick:#E8EBF1;--on-pick:#0E1522;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1522;--surface:#161F30;--ink:#E8EBF1;--muted:#9AA5B8;--line:#29344A;--accent:#E0737A;--on-accent:#1A0A0C;--band:#0A1120;--pick:#E8EBF1;--on-pick:#0E1522;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Karla,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--band);z-index:10}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.1;margin:0;font-weight:700}
+h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:.5em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.sec{padding:clamp(56px,9vw,104px) 0}
+.btn{display:inline-block;font:700 1rem Karla,sans-serif;background:var(--accent);color:var(--on-accent);border:0;border-radius:6px;padding:.85em 1.5em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--band);color:var(--on-band)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:700 1.35rem "Zilla Slab",Georgia,serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:.97rem}
+nav a:hover{text-decoration:underline}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+.hero{background:var(--band);color:var(--on-band);padding:clamp(48px,8vw,96px) 0}
+.hero .w{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,6vw,96px);align-items:center}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);letter-spacing:-.01em;margin-bottom:.35em}
+.hero p{font-size:1.2rem;opacity:.88}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;margin:1.6em 0 1.2em}
+.hero small{display:block;opacity:.7;font-size:.95rem}
+.pole{position:relative;width:88px;height:min(400px,52vw);border-radius:44px;overflow:hidden;box-shadow:0 0 0 6px var(--brass),0 0 0 9px rgba(0,0,0,.25)}
+.pole::before{content:"";position:absolute;left:-60px;right:-60px;top:-100px;bottom:-100px;background:repeating-linear-gradient(-45deg,#B5303A 0 22px,#F4F5F2 22px 44px,#2B4A7E 44px 66px);animation:spin 2.4s linear infinite}
+.pole::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.28) 35%,rgba(0,0,0,0) 60%,rgba(0,0,0,.4))}
+@keyframes spin{to{transform:translateY(93.34px)}}
+@media(prefers-reduced-motion:reduce){.pole::before{animation:none}html{scroll-behavior:auto}}
+@media(max-width:640px){.hero .w{grid-template-columns:1fr}.pole{width:56px;height:56px;border-radius:28px;order:-1}.pole::before{animation:none}}
+.two{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,6vw,80px)}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:1.4em}
+.facts b{display:block;font:700 2.2rem "Zilla Slab",Georgia,serif;color:var(--accent)}
+.facts span{color:var(--muted);font-size:.95rem}
+.menu-wrap{background:var(--surface);border-block:1px solid var(--line)}
+#menu{list-style:none;margin:0;padding:0}
+#menu li{display:grid;grid-template-columns:auto 1fr auto auto;gap:0 14px;align-items:end;padding:14px 0}
+#menu b{font-size:1.15rem;display:block}
+#menu .d{color:var(--muted);font-size:.95rem;display:block;max-width:44ch}
+#menu .dots{border-bottom:2px dotted var(--line);margin-bottom:.45em;min-width:20px}
+#menu .mt{color:var(--muted);font-size:.95rem;margin-bottom:.1em}
+#menu .mp{font:700 1.5rem "Zilla Slab",Georgia,serif;min-width:3.2ch;text-align:right}
+@media(max-width:560px){#menu li{grid-template-columns:1fr auto}#menu .dots,#menu .mt{display:none}}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:2rem}
+@media(max-width:800px){.team{grid-template-columns:1fr}}
+.team article{border-top:4px solid var(--accent);padding-top:18px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--band);color:#F1F3F7;display:grid;place-items:center;font:700 1.4rem "Zilla Slab",Georgia,serif;margin-bottom:12px;box-shadow:0 0 0 3px var(--brass)}
+.team h3{font-size:1.5rem}
+.team .role{color:var(--accent);font-weight:700;margin-bottom:.6em}
+.book{background:var(--band);color:var(--on-band)}
+.book .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:900px){.book .grid{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font:700 1.2rem "Zilla Slab",Georgia,serif;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .97rem Karla,sans-serif;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.55em .9em;cursor:pointer;text-align:left}
+.chip[aria-pressed="true"]{background:var(--pick);color:var(--on-pick);border-color:var(--pick)}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.chip small{display:block;font-weight:400;opacity:.75}
+input[type=text],input[type=tel]{width:100%;font:inherit;padding:.7em .8em;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);margin-bottom:10px}
+.sum{background:var(--surface);color:var(--ink);border-radius:10px;padding:26px;position:sticky;top:90px}
+.sum h3{font-size:1.5rem;margin-bottom:.6em}
+.sum dl{margin:0 0 1em}.sum dt{color:var(--muted);font-size:.9rem}.sum dd{margin:0 0 .6em;font-weight:600}
+.total{font:700 2rem "Zilla Slab",Georgia,serif;margin-bottom:.6em}
+.sum .btn{width:100%}
+#msg{min-height:1.5em;color:var(--accent);font-weight:600;margin:.8em 0 0}
+#done{display:none}
+#done h3{font-size:1.9rem;margin-bottom:.5em}
+.rev{display:grid;grid-template-columns:1.4fr 1fr;gap:28px 48px;margin-top:2rem}
+@media(max-width:800px){.rev{grid-template-columns:1fr}}
+blockquote{margin:0}
+blockquote p{font-size:1.1rem}
+blockquote.big{grid-row:span 2}
+blockquote.big p{font:500 clamp(1.5rem,3vw,2.1rem)/1.3 "Zilla Slab",Georgia,serif}
+cite{font-style:normal;color:var(--muted);font-size:.95rem}
+.visit{background:var(--surface);border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;max-width:420px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+tr.today td{font-weight:700;color:var(--accent)}
+footer{background:var(--band);color:var(--on-band);padding:36px 0;font-size:.95rem}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
